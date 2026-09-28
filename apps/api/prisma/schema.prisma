@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // SQLite no desenvolvimento (sem dependências externas).
+  // Para produção, troque para "postgresql" e ajuste DATABASE_URL.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String          @id @default(cuid())
+  email     String          @unique
+  password  String
+  createdAt DateTime        @default(now())
+  favorites Favorite[]
+  searches  SearchHistory[]
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  country   String
+  admin1    String?
+  latitude  Float
+  longitude Float
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name, latitude, longitude])
+}
+
+model SearchHistory {
+  id         String   @id @default(cuid())
+  userId     String
+  query      String
+  searchedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

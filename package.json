@@ -1,0 +1,15 @@
+{
+  "name": "weather-app",
+  "private": true,
+  "scripts": {
+    "dev:api": "pnpm --filter @weather/api dev",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev:web": "pnpm --filter @weather/web dev",
+    "db:up": "docker compose up -d",
+    "db:migrate": "pnpm --filter @weather/api db:migrate"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
